@@ -18,7 +18,7 @@ import io
 import random
 
 from .models import (InstructorProfile, StudentProfile, Course, Enrollment,
-                     Lecture, QRCodeUpload, is_instructor, is_student, getUploadsForCourse)
+                     Lecture, QRCodeUpload, is_instructor, is_student, getUploadsForCourse, decodeQR)
 
 CDT = zoneinfo.ZoneInfo("America/Chicago")
 
