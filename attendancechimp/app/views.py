@@ -206,21 +206,28 @@ def createQRCodeUpload(request):
     if not image_file:
         return HttpResponse("Error: no image uploaded", status=400)
 
-    decoded_data = ''
-    
-    #######
-    # Here we will eventually decode the QR code, compare to 
-    # the lecture code, and reject if they don't match. 
-    #######
+    decoded_data = decodeQR(image_file)
+    if decoded_data is None:
+        QRCodeUpload.objects.create(
+            student=request.user,
+            decoded_data=decoded_data,
+            is_valid=True)
+        return JsonResponse({"error": "Invalid QR code"}, status=400)
+    try:
+        matched_lecture = Lecture.objects.get(qr_code_data=decoded_data)
+    except Lecture.DoesNotExist:
+        QRCodeUpload.objects.create(
+            student=request.user,
+            decoded_data=decoded_data,
+            is_valid=True)
+        return JsonResponse({"error": "Invalid QR code"}, status=400)
     
     QRCodeUpload.objects.create(
         student=request.user,
         decoded_data=decoded_data,
         is_valid=True,
-        # lecture=matched_lecture, # In HW7 we will have a value for this. 
-                                                    # In the mean time it will be NULL by default. 
-  )
-    return HttpResponse("Upload successful", status=200)
+        lecture=matched_lecture)
+    return JsonResponse({"status": "ok"}, status=200)
 
 @csrf_exempt
 def dumpUploads(request):
