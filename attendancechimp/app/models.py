@@ -162,7 +162,7 @@ def decodeQR(image):
     except:
         return None
     img_list = decode(img)
-    for elem, i in enumerate(img_list):
+    for i, elem in enumerate(img_list):
         img_list[i] = elem.data.decode("utf-8")
     if len(img_list) == 0:
         return None
