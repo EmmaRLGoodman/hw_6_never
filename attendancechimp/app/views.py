@@ -210,7 +210,7 @@ def createQRCodeUpload(request):
     if decoded_data is None:
         QRCodeUpload.objects.create(
             student=request.user,
-            decoded_data=decoded_data,
+            decoded_data='',
             is_valid=True)
         return JsonResponse({"error": "Invalid QR code"}, status=400)
     try:
