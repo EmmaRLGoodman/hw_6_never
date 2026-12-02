@@ -22,6 +22,8 @@ import logging
 import string
 import random
 import zoneinfo
+from PIL import Image
+from pyzbar.pyzbar import decode
 
 CDT = zoneinfo.ZoneInfo("America/Chicago")
 
@@ -153,4 +155,10 @@ def getUploadsForCourse(course):
                 if (time <= mycourse.end_time and time >= mycourse.start_time):
                     ret.append(upload)
     return ret
-    
+
+def decodeQR(image):
+    try:
+        img = Image.open(image)
+    except:
+        return None
+    return decode(img).data.decode("utf-8")

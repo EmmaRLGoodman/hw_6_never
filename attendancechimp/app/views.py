@@ -15,6 +15,7 @@ from datetime import datetime
 import zoneinfo
 import json
 import io
+import random
 
 from .models import (InstructorProfile, StudentProfile, Course, Enrollment,
                      Lecture, QRCodeUpload, is_instructor, is_student, getUploadsForCourse)
@@ -182,6 +183,11 @@ def createLecture(request):
     kwargs = {'course': course}
     if qrdata:
         kwargs['qr_code_data'] = qrdata
+    else:
+        kwstr = ""
+        for i in range(16):
+            kwstr += str(random.randint(0, 9))
+        kwargs['qr_code_data'] = kwstr
 
     lecture = Lecture.objects.create(**kwargs)
     return HttpResponse(f"Lecture created for {course.name}", status=200)
